@@ -1,0 +1,2 @@
+distance,area_threshold,dp,min_dist,param1,param2,min_radius,max_radius,red_h_min,red_h_max,red_h_min2,red_h_max2,red_s_min,red_s_max,red_v_min,red_v_max,green_h_min,green_h_max,green_s_min,green_s_max,green_v_min,green_v_max,blue_h_min,blue_h_max,blue_s_min,blue_s_max,blue_v_min,blue_v_max
+10m,0.2,1.2,100,100,80,10,200,0,10,170,179,70,255,50,255,40,80,70,255,50,255,100,140,70,255,50,255
