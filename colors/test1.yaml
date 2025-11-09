@@ -1,0 +1,15 @@
+colors:
+  - name: Pink
+    hue_ranges: [[139, 179]]
+    sat: [66, 114]
+    val: [144, 217]
+
+  - name: Black
+    hue_ranges: [[0, 179]]
+    sat: [0, 63]
+    val: [0, 77]
+
+  - name: Orange
+    hue_ranges: [[0, 49]]
+    sat: [48, 168]
+    val: [172, 240]

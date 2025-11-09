@@ -1,0 +1,15 @@
+colors:
+  - name: Red
+    hue_ranges: [[0, 10], [170, 179]]   # up to two hue ranges supported
+    sat: [70, 255]
+    val: [50, 255]
+
+  - name: Green
+    hue_ranges: [[40, 80]]
+    sat: [70, 255]
+    val: [50, 255]
+
+  - name: Blue
+    hue_ranges: [[100, 140]]
+    sat: [70, 255]
+    val: [50, 255]

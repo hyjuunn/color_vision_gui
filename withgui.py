@@ -22,26 +22,53 @@ def check_color_percentage(mask, area_total, area_threshold=0.20):
 
 # app window
 class ControlWindow(QMainWindow):
+
+    # def __init__(self):
+    #     super().__init__()
+    #     self.setWindowTitle("color detection")
+    #     self.setGeometry(100, 100, 1200, 700)
+
+    #     # opencv
+    #     self.cap = cv2.VideoCapture(0, cv2.CAP_AVFOUNDATION)
+    #     if not self.cap.isOpened():
+    #         print("Error opening webcam")
+    #         return
+            
+    #     self.frame_width = int(self.cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    #     self.frame_height = int(self.cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+
+    #     # build gui
+    #     self.init_ui()
+
+    #     # set up timer for updating the frame (33ms)
+    #     self.timer = QTimer(self)
+    #     # call update_frame func when timer ticks
+    #     self.timer.timeout.connect(self.update_frame)
+    #     self.timer.start(33)
+
     def __init__(self):
+        """mac"""
         super().__init__()
         self.setWindowTitle("color detection")
         self.setGeometry(100, 100, 1200, 700)
 
-        # opencv
-        self.cap = cv2.VideoCapture(0)
-        if not self.cap.isOpened():
-            print("Error opening webcam")
+        self.cap = None
+        for idx in (0,1):  
+            cap = cv2.VideoCapture(idx, cv2.CAP_AVFOUNDATION)
+            if cap.isOpened():
+                ok, frame = cap.read()
+                if ok:
+                    self.cap = cap
+                    self.camera_index = idx
+                    print(f"Camera opened using index {idx}")
+                    break
+        if self.cap is None:
+            print("Error opening webcam (tried index 0 and 1)")
             return
-            
-        self.frame_width = int(self.cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-        self.frame_height = int(self.cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-
-        # build gui
+        self.frame_height, self.frame_width = frame.shape[:2]
         self.init_ui()
 
-        # set up timer for updating the frame (33ms)
         self.timer = QTimer(self)
-        # call update_frame func when timer ticks
         self.timer.timeout.connect(self.update_frame)
         self.timer.start(33)
 
@@ -56,7 +83,11 @@ class ControlWindow(QMainWindow):
         # stacks vertically
         video_layout = QVBoxLayout()
         self.video_label = QLabel(self)
-        self.video_label.setFixedSize(self.frame_width, self.frame_height)
+
+
+        # for now fixed
+        #self.video_label.setFixedSize(self.frame_width, self.frame_height)
+        self.video_label.setFixedSize(640, 360)
         self.video_label.setStyleSheet("background-color: #333; border: 1px solid #555;")
         video_layout.addWidget(self.video_label)
         

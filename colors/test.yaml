@@ -1,0 +1,15 @@
+colors:
+  - name: Pink
+    hue_ranges: [[160, 179], [0, 10]]
+    sat: [30, 150]
+    val: [150, 255]
+
+  - name: Mint
+    hue_ranges: [[50, 85]]
+    sat: [20, 120]
+    val: [140, 255]
+
+  - name: SkyBlue
+    hue_ranges: [[90, 120]]
+    sat: [30, 150]
+    val: [150, 255]
